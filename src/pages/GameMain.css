@@ -1,0 +1,250 @@
+/* 빈 순위 */
+.empty-ranking {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+    font-family: 'Ownglyph meetme', sans-serif;
+}.game-main {
+     width: 100%;
+     min-height: 100vh;
+     background: linear-gradient(135deg, #F5F5DC 0%, #FFF9E6 100%);
+     padding-bottom: 80px;
+ }
+
+.content-wrapper {
+    padding: 20px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* 타이머 섹션 */
+.timer-section {
+    text-align: center;
+    margin-bottom: 20px;
+    background: #FFE44D;
+    border-radius: 25px;
+    padding: 15px 25px;
+    border: 3px solid #131A1F;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.15);
+}
+
+.timer-label {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.timer-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: #131A1F;
+    font-family: 'Jalnan2', monospace;
+}
+
+/* 술 섹션 */
+.drinks-section {
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #131A1F;
+    margin-bottom: 15px;
+    text-align: center;
+    font-family: 'Ownglyph meetme', sans-serif;
+}
+
+.drink-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.drink-item {
+    text-align: center;
+    padding: 20px 15px;
+    background: white;
+    border: 3px solid #131A1F;
+    border-radius: 20px;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.drink-item:active {
+    transform: scale(0.98) translateY(2px);
+    box-shadow: 1px 1px 0px rgba(0, 0, 0, 0.1);
+}
+
+.drink-icon {
+    font-size: 52px;
+    margin-bottom: 10px;
+    filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.1));
+}
+
+.drink-name {
+    font-size: 15px;
+    font-weight: bold;
+    color: #131A1F;
+    margin-bottom: 12px;
+    font-family: 'Ownglyph meetme', sans-serif;
+}
+
+.drink-counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.counter-button {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-color: #FFE44D;
+    border: 2px solid #131A1F;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #131A1F;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+}
+
+.counter-button:hover {
+    background-color: #FFD700;
+    transform: scale(1.05);
+}
+
+.counter-button:active {
+    transform: scale(0.95) translateY(1px);
+    box-shadow: 1px 1px 0px rgba(0, 0, 0, 0.1);
+}
+
+.drink-count {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1BF99;
+    min-width: 35px;
+    font-family: 'Jalnan2', sans-serif;
+}
+
+/* 랭킹 탭 */
+.ranking-tab {
+    padding: 20px;
+}
+
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ranking-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: white;
+    border: 3px solid #131A1F;
+    border-radius: 15px;
+    transition: transform 0.2s ease;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
+}
+
+.ranking-item:hover {
+    transform: translateX(3px);
+}
+
+.my-rank {
+    background-color: #FFF9E6;
+    border: 3px solid #FFE44D;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.15);
+}
+
+.rank-number {
+    font-size: 24px;
+    font-weight: bold;
+    min-width: 45px;
+    text-align: center;
+    font-family: 'Jalnan2', sans-serif;
+}
+
+.rank-info {
+    flex: 1;
+}
+
+.rank-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #131A1F;
+    margin-bottom: 4px;
+    font-family: 'Ownglyph meetme', sans-serif;
+}
+
+.rank-score {
+    font-size: 14px;
+    color: #666;
+    font-family: 'Ownglyph meetme', sans-serif;
+}
+
+/* 하단 네비게이션 */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: white;
+    border-top: 3px solid #131A1F;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0;
+    z-index: 1000;
+    box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-item {
+    flex: 1;
+    text-align: center;
+    padding: 8px 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+    margin: 0 5px;
+}
+
+.nav-item:hover {
+    background-color: #FFF9E6;
+}
+
+.nav-item.active {
+    background-color: #FFE44D;
+}
+
+.nav-item.active .nav-icon {
+    transform: scale(1.15);
+}
+
+.nav-icon {
+    font-size: 26px;
+    margin-bottom: 3px;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+.nav-label {
+    font-size: 11px;
+    color: #131A1F;
+    font-weight: 600;
+    font-family: 'Ownglyph meetme', sans-serif;
+}
+
+.nav-item.active .nav-label {
+    color: #131A1F;
+    font-weight: bold;
+}

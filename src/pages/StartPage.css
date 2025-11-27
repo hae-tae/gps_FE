@@ -1,0 +1,265 @@
+/* src/pages/StartPage.css */
+
+.start-page {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(180deg, #9DD1A4 0%, #F5Eg2B 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 떠다니는 술 이모지들 */
+.floating-element {
+    position: absolute;
+    font-size: 50px;
+    opacity: 0.3;
+    animation: float-random 8s ease-in-out infinite;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+.floating-soju {
+    top: 15%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-beer {
+    top: 70%;
+    left: 15%;
+    font-size: 60px;
+    animation-delay: 2s;
+}
+
+.floating-cocktail {
+    top: 25%;
+    right: 12%;
+    animation-delay: 1s;
+}
+
+.floating-wine {
+    bottom: 20%;
+    right: 10%;
+    font-size: 55px;
+    animation-delay: 3s;
+}
+
+@keyframes float-random {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(-5deg);
+    }
+    75% {
+        transform: translateY(-25px) rotate(3deg);
+    }
+}
+
+/* 메인 컨텐츠 */
+.main-content {
+    text-align: center;
+    z-index: 10;
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 로고 */
+.logo-container {
+    margin-bottom: 30px;
+    animation: bounce-in 1.2s ease-out;
+}
+
+@keyframes bounce-in {
+    0% {
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.logo-emoji {
+    font-size: 100px;
+    display: inline-block;
+    animation: spin-slow 10s linear infinite;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
+}
+
+@keyframes spin-slow {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* 타이틀 */
+.main-title {
+    font-family: 'Jalnan2', sans-serif;
+    font-size: 48px;
+    line-height: 1.4;
+    margin-bottom: 50px;
+    color: #131A1F;
+    text-shadow: 3px 3px 0px rgba(255, 255, 255, 0.8);
+}
+
+.title-part {
+    display: inline-block;
+    margin: 0 6px;
+    animation: pop-in 0.5s ease-out;
+}
+
+.title-part:nth-child(1) {
+    animation-delay: 0.1s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+.title-part:nth-child(2) {
+    animation-delay: 0.2s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+.title-part:nth-child(3) {
+    animation-delay: 0.3s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+.title-part:nth-child(4) {
+    animation-delay: 0.4s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+@keyframes pop-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.title-part.highlight {
+    color: #FFE44D;
+    font-size: 56px;
+    text-shadow: 4px 4px 0px #131A1F;
+    position: relative;
+}
+
+.title-part.emphasized {
+    color: #131A1F;
+    display: block;
+    margin-top: 10px;
+    font-size: 52px;
+}
+
+/* 시작 버튼 */
+.start-btn {
+    position: relative;
+    padding: 22px 70px;
+    font-size: 28px;
+    font-family: 'Jalnan2', sans-serif;
+    font-weight: bold;
+    color: #131A1F;
+    background: #FFE44D;
+    border: 5px solid #131A1F;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 0 #131A1F;
+    animation: pulse-btn 2s ease-in-out infinite;
+    overflow: hidden;
+}
+
+@keyframes pulse-btn {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.start-btn:hover {
+    background: #FFD700;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 0 #131A1F;
+}
+
+.start-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #131A1F;
+}
+
+.btn-text {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-decoration {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
+}
+
+.btn-icon {
+    font-size: 20px;
+    display: inline-block;
+    animation: arrow-bounce 1.5s ease-in-out infinite;
+}
+
+@keyframes arrow-bounce {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(8px);
+    }
+}
+
+/* 하단 웨이브 */
+.bottom-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    background: linear-gradient(180deg, transparent 0%, rgba(157, 209, 164, 0.3) 100%);
+    animation: wave 3s ease-in-out infinite;
+}
+
+@keyframes wave {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(-20px);
+    }
+}

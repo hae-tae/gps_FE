@@ -1,0 +1,92 @@
+.waiting-room {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #a8e6cf 0%, #dcedc8 100%);
+    padding: 40px 20px;
+    position: relative;
+}
+
+.room-info {
+    max-width: 400px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.room-code-section {
+    padding: 20px;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 20px;
+}
+
+.room-code-label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.room-code-value {
+    font-size: 48px;
+    font-weight: bold;
+    color: #2d5016;
+    letter-spacing: 10px;
+    margin: 10px 0;
+}
+
+.room-code-hint {
+    font-size: 12px;
+    color: #999;
+    margin-top: 10px;
+}
+
+.participant-section {
+    padding: 20px;
+}
+
+.participant-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.participant-count {
+    font-size: 24px;
+    font-weight: bold;
+    color: #4a7c59;
+}
+
+.waiting-animation {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 0;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background-color: #FFE44D;
+    border-radius: 50%;
+    animation: bounce 1.4s ease-in-out infinite;
+}
+
+.dot-1 {
+    animation-delay: 0s;
+}
+
+.dot-2 {
+    animation-delay: 0.2s;
+}
+
+.dot-3 {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% {
+        transform: scale(0);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

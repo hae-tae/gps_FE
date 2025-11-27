@@ -1,0 +1,206 @@
+.result-page {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #F5F5DC 0%, #FFF9E6 100%);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.result-container {
+    max-width: 400px;
+    width: 100%;
+    background: white;
+    border-radius: 25px;
+    border: 3px solid #131A1F;
+    padding: 30px;
+    margin-bottom: 20px;
+    box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.result-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.result-title {
+    font-size: 26px;
+    font-weight: bold;
+    color: #131A1F;
+    margin-bottom: 12px;
+    font-family: 'Jalnan2', sans-serif;
+}
+
+.user-name {
+    font-size: 20px;
+    color: #11BF99;
+    font-weight: 600;
+    font-family: 'Ownglyph meetme', sans-serif;
+}
+
+.level-section {
+    text-align: center;
+    padding: 25px;
+    margin-bottom: 20px;
+    background: #F5E928;
+    border: 3px solid #131A1F;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.1);
+}
+
+.level-emoji {
+    font-size: 70px;
+    margin-bottom: 12px;
+    animation: bounce 2s ease-in-out infinite;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.level-text {
+    font-size: 28px;
+    font-weight: bold;
+    color: #131A1F;
+    font-family: 'Jalnan2', sans-serif;
+}
+
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 18px 10px;
+    background: white;
+    border: 3px solid #131A1F;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+    filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 6px;
+    font-family: 'Ownglyph meetme', sans-serif;
+}
+
+.stat-value {
+    font-size: 16px;
+    font-weight: bold;
+    color: #11BF99;
+    font-family: 'Jalnan2', sans-serif;
+}
+
+.comment-section {
+    padding: 18px;
+    background-color: #FFF9E6;
+    border: 3px solid #131A1F;
+    border-left: 6px solid #F5E928;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.comment-text {
+    font-size: 14px;
+    color: #131A1F;
+    line-height: 1.6;
+    text-align: center;
+    font-family: 'Ownglyph meetme', sans-serif;
+}
+
+/* 최종 랭킹 섹션 */
+.final-ranking-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 3px solid #E8B682;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #131A1F;
+    margin-bottom: 15px;
+    text-align: center;
+    font-family: 'Jalnan2', sans-serif;
+}
+
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ranking-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+    background: #F9F9F9;
+    border: 2px solid #E0E0E0;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.ranking-item.my-rank {
+    background: #FFF9E6;
+    border: 3px solid #F5E928;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
+}
+
+.rank-number {
+    font-size: 22px;
+    font-weight: bold;
+    min-width: 40px;
+    font-family: 'Jalnan2', sans-serif;
+}
+
+.rank-name {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+    color: #131A1F;
+    margin: 0 10px;
+    font-family: 'Ownglyph meetme', sans-serif;
+}
+
+.rank-score {
+    font-size: 13px;
+    color: #666;
+    font-family: 'Ownglyph meetme', sans-serif;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.primary-button, .secondary-button {
+    font-family: 'Ownglyph meetme', sans-serif;
+    border: 3px solid #131A1F;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}

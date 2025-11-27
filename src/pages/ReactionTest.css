@@ -1,0 +1,266 @@
+.reaction-test {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #F5F5DC 0%, #FFF9E6 100%);
+}
+
+.test-content {
+    text-align: center;
+    padding: 40px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.test-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #1BF99;
+    margin-bottom: 20px;
+    font-family: 'Jalnan2', sans-serif;
+    background: #F5Eg2B;
+    padding: 15px 25px;
+    border-radius: 20px;
+    border: 3px solid #131A1F;
+    display: inline-block;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
+}
+
+.test-description {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    font-family: 'Ownglyph meetme', sans-serif;
+}
+
+.ready-status {
+    margin: 20px 0;
+    padding: 15px;
+    background: white;
+    border: 3px solid #131A1F;
+    border-radius: 15px;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
+}
+
+.ready-text {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1BF99;
+    font-family: 'Jalnan2', sans-serif;
+}
+
+.start-test-button {
+    font-size: 18px;
+    padding: 15px 50px;
+    font-family: 'Ownglyph meetme', sans-serif;
+    background: #F5Eg2B;
+    border: 3px solid #131A1F;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.15);
+}
+
+.error-message {
+    color: #ff4444;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
+    font-family: 'Ownglyph meetme', sans-serif;
+}
+
+/* Countdown */
+.countdown-content {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.countdown-circle-reaction {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background-color: #C85A5A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    font-weight: bold;
+    color: white;
+    margin: 0 auto 20px;
+    border: 4px solid #131A1F;
+    box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.2);
+    animation: pulse 1s ease-in-out infinite;
+    font-family: 'Jalnan2', sans-serif;
+}
+
+.countdown-text {
+    font-size: 22px;
+    font-weight: bold;
+    color: #131A1F;
+    font-family: 'Ownglyph meetme', sans-serif;
+}
+
+/* Waiting */
+.waiting-content {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.waiting-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background-color: #C85A5A;
+    margin-bottom: 30px;
+    border: 4px solid #131A1F;
+    box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.2);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.waiting-text {
+    font-size: 20px;
+    color: #131A1F;
+    font-weight: bold;
+    font-family: 'Ownglyph meetme', sans-serif;
+}
+
+/* Green */
+.green-content {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.green-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background-color: #5FBAA7;
+    margin-bottom: 30px;
+    border: 4px solid #131A1F;
+    box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.2);
+    animation: scaleUp 0.3s ease-out;
+}
+
+@keyframes scaleUp {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.green-text {
+    font-size: 32px;
+    color: #131A1F;
+    font-weight: bold;
+    font-family: 'Jalnan2', sans-serif;
+    animation: blink 0.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Result */
+.result-content {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.result-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #131A1F;
+    margin-bottom: 30px;
+    font-family: 'Jalnan2', sans-serif;
+}
+
+.result-box {
+    padding: 40px 20px;
+    margin-bottom: 30px;
+    background: white;
+    border: 3px solid #131A1F;
+    border-radius: 20px;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.15);
+}
+
+.result-time {
+    font-size: 52px;
+    font-weight: bold;
+    color: #1BF99;
+    margin-bottom: 10px;
+    font-family: 'Jalnan2', sans-serif;
+}
+
+.result-comment {
+    font-size: 22px;
+    color: #131A1F;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-family: 'Ownglyph meetme', sans-serif;
+}
+
+.result-detail {
+    font-size: 18px;
+    color: #ff6b6b;
+    font-weight: bold;
+    font-family: 'Ownglyph meetme', sans-serif;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.waiting-animation {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 0;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background-color: #1BF99;
+    border-radius: 50%;
+    animation: bounce 1.4s ease-in-out infinite;
+}
+
+.dot-1 {
+    animation-delay: 0s;
+}
+
+.dot-2 {
+    animation-delay: 0.2s;
+}
+
+.dot-3 {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% {
+        transform: scale(0);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
