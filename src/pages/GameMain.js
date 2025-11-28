@@ -242,9 +242,6 @@ function GameMain() {
         </div>
     );
 
-    useEffect(() => {
-        fetchRanking(); // 마운트 시 초기 순위 가져오기
-    }, [roomCode]);
 
     const renderRankingTab = () => (
         <div className="ranking-tab">
@@ -295,7 +292,10 @@ function GameMain() {
 
                 <div
                     className={`nav-item ${activeTab === 'ranking' ? 'active' : ''}`}
-                    onClick={() => setActiveTab('ranking')}
+                    onClick={() => {
+                        setActiveTab('ranking');
+                        fetchRanking();
+                    }}
                 >
                     <div className="nav-icon">🏆</div>
                     <div className="nav-label">순위</div>

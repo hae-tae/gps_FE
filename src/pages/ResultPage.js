@@ -60,11 +60,11 @@ function ResultPage() {
 
     const getLevelEmoji = (level) => {
         const emojiMap = {
-            '새내기': '🐣',
-            '초보': '🌱',
-            '중수': '💪',
-            '고수': '🔥',
-            '술고래': '🐋'
+            '홍익인간': '🐣',
+            '일청담다이버': '🌱',
+            '술취한다람쥐': '💪',
+            '술고래지망생': '🔥',
+            '술먹는하마': '🐋'
         };
         return emojiMap[level] || '🍺';
     };
@@ -93,7 +93,7 @@ function ResultPage() {
         <div className="result-page">
             <div className="result-container" ref={resultRef}>
                 <div className="result-header">
-                    <h1 className="result-title">당신의 술버릇은?</h1>
+                    <h1 className="result-title">당신의 레벨은?</h1>
                     <div className="user-name">{result.userName}</div>
                 </div>
 

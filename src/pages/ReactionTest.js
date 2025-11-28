@@ -16,6 +16,7 @@ function ReactionTest() {
     const startTimeRef = useRef(null);
     const timeoutRef = useRef(null);
     const [stompClient, setStompClient] = useState(null);
+    const [socketConnected, setSocketConnected] = useState(false);
 
     const userId = sessionStorage.getItem('userId') || localStorage.getItem('userId');
     const roomCode = sessionStorage.getItem('roomCode') || localStorage.getItem('roomCode');
@@ -62,7 +63,23 @@ function ReactionTest() {
                 client.deactivate();
             }
         };
-    }, [roomCode]);
+    }, [roomCode])
+
+    const [prevTime, setPrevTime] = useState(null);
+
+    useEffect(() => {
+        const fetchPrevReaction = async () => {
+            try {
+                const response = await axios.get(`/api/reaction/${userId}`);
+                setPrevTime(response.data);  // ex: 350ms
+            } catch (error) {
+                console.error("이전 반응 속도 조회 실패:", error);
+            }
+        };
+
+        fetchPrevReaction();
+    }, [userId]);
+
 
     const fetchParticipantCount = async () => {
         try {
@@ -74,23 +91,43 @@ function ReactionTest() {
     };
 
     const handleReady = () => {
+        console.log('준비하기 버튼 클릭');
         setStage('ready');
 
         if (stompClient && stompClient.connected) {
+            console.log('WebSocket으로 준비 메시지 전송');
             stompClient.publish({
                 destination: `/app/room/${roomCode}/reaction-ready`,
                 body: JSON.stringify({
                     userId: userId,
-                    ready: true
+                    ready: true,
+                    totalUsers: totalUsers
                 })
             });
         } else {
-            console.error('WebSocket이 연결되지 않음');
-            // WebSocket 없이도 테스트 가능하도록
+            console.error('WebSocket이 연결되지 않음, 대기 중...');
+            // 재연결 시도
             setTimeout(() => {
-                startCountdown();
+                if (stompClient && stompClient.connected) {
+                    stompClient.publish({
+                        destination: `/app/room/${roomCode}/reaction-ready`,
+                        body: JSON.stringify({
+                            userId: userId,
+                            ready: true,
+                            totalUsers: totalUsers
+                        })
+                    });
+                } else {
+                    // WebSocket 없이도 혼자 테스트 가능하도록
+                    console.log('혼자 테스트 모드로 시작');
+                    setTimeout(() => {
+                        startCountdown();
+                    }, 1000);
+                }
             }, 1000);
         }
+
+
     };
 
     const startCountdown = () => {
@@ -226,16 +263,30 @@ function ReactionTest() {
         }
 
         if (stage === 'result') {
+            const difference = prevTime ? reactionTime - prevTime : null;
+
+            const diffDisplay = difference !== null && difference !== 0
+                ? `${difference > 0 ? '+' : ''}${difference}ms`
+                : null;
+
+            const diffColor = difference > 0 ? '#D32744' : '#11BF99';
+
             return (
                 <div className="test-content result-content">
                     <h2 className="result-title">당신의 순발력은?</h2>
                     <div className="result-box card">
                         <div className="result-time">{reactionTime}ms</div>
                         <div className="result-comment">
-                            이런 '끝'발력!
+                            여기에 뭐 써야하지
                         </div>
-                        <div className="result-detail">+5ms</div>
+
+                        {diffDisplay && (
+                            <div className="result-detail" style={{ color: diffColor }}>
+                                {diffDisplay}
+                            </div>
+                        )}
                     </div>
+
                     <div className="button-group">
                         <button
                             className="primary-button"
@@ -247,6 +298,7 @@ function ReactionTest() {
                 </div>
             );
         }
+
     };
 
     return (

@@ -86,7 +86,6 @@
     font-weight: bold;
     color: white;
     margin: 0 auto 20px;
-    border: 4px solid #131A1F;
     box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.2);
     animation: pulse 1s ease-in-out infinite;
     font-family: 'Jalnan2', sans-serif;
@@ -116,7 +115,6 @@
     border-radius: 50%;
     background-color: #C85A5A;
     margin-bottom: 30px;
-    border: 4px solid #131A1F;
     box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.2);
     animation: pulse 1.5s ease-in-out infinite;
 }
@@ -145,7 +143,6 @@
     border-radius: 50%;
     background-color: #5FBAA7;
     margin-bottom: 30px;
-    border: 4px solid #131A1F;
     box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.2);
     animation: scaleUp 0.3s ease-out;
 }

@@ -23,7 +23,6 @@
     background: #FFE44D;
     border-radius: 25px;
     padding: 15px 25px;
-    border: 3px solid #131A1F;
     box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.15);
 }
 
@@ -44,6 +43,7 @@
 /* 술 섹션 */
 .drinks-section {
     margin-bottom: 20px;
+
 }
 
 .section-title {
@@ -53,19 +53,20 @@
     margin-bottom: 15px;
     text-align: center;
     font-family: 'Ownglyph meetme', sans-serif;
+
 }
 
 .drink-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 15px;
+
 }
 
 .drink-item {
     text-align: center;
     padding: 20px 15px;
     background: white;
-    border: 3px solid #131A1F;
     border-radius: 20px;
     box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
     transition: transform 0.2s ease;
@@ -111,7 +112,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+    box-shadow:
+            0 1px 3px rgba(0,0,0,0.12),
+            0 8px 20px rgba(0,0,0,0.06);
 }
 
 .counter-button:hover {
